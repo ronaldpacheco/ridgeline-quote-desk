@@ -1,0 +1,7 @@
+pdfplumber
+openpyxl
+rapidfuzz
+pydantic
+anthropic[bedrock]
+boto3
+python-dotenv
