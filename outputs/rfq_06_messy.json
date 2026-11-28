@@ -1,0 +1,94 @@
+{
+  "rfq_id": "rfq_06_messy",
+  "customer_id": "C1008",
+  "customer_name": "Granite Peak Mining",
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "bolts 3/8 x 1 1/2 gr5 - 300 (we usually get boxes)",
+      "quantity": 300.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL142504",
+      "match_method": "description",
+      "confidence": 0.88,
+      "needs_review": true,
+      "flags": [
+        "needs_human_review",
+        "pre_review_failed"
+      ],
+      "note": "300 pieces but customer usually buys boxes; box size not given, so it is unclear whether 300 pieces or 300 boxes are meant Customer unit EA; Ridgeline sells RL142504 per BX. Quantity is unclear: confirm whether the customer means 300 pieces (3 boxes of 100) or 300 boxes."
+    },
+    {
+      "line": 2,
+      "as_written": "nitrile gloves L - a few boxes",
+      "quantity": null,
+      "unit": "BX",
+      "ridgeline_part_number": "RL153354",
+      "match_method": "description",
+      "confidence": 0.8,
+      "needs_review": true,
+      "flags": [
+        "needs_human_review",
+        "pre_review_failed"
+      ],
+      "note": "Quantity is missing or not a positive number. Vague quantity ('a few boxes') No quantity given ('a few boxes'); confirm how many boxes of 100 the customer wants."
+    },
+    {
+      "line": 3,
+      "as_written": "NF-778812 x 4 (whatever you have thats equivalent)",
+      "quantity": 4.0,
+      "unit": "EA",
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": null,
+      "needs_review": true,
+      "flags": [
+        "not_carried"
+      ],
+      "note": "Part number NF-778812 not found in the catalog or cross-reference; searched by description. No candidate references NF-778812, and the request gives no specs to match on, so the quote desk needs to cross-reference the part or ask the customer what it is."
+    },
+    {
+      "line": 4,
+      "as_written": "6205 bearings sealed qty 24",
+      "quantity": 24.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL104165",
+      "match_method": "description",
+      "confidence": 0.92,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 5,
+      "as_written": "forklift tires 18x7-8 x4",
+      "quantity": 4.0,
+      "unit": "EA",
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": null,
+      "needs_review": true,
+      "flags": [
+        "needs_human_review",
+        "not_carried"
+      ],
+      "note": "Tire type not specified (pneumatic, solid pneumatic or press-on); several products fit None of the candidates are forklift tires; Ridgeline doesn't appear to carry 18x7-8 tires."
+    },
+    {
+      "line": 6,
+      "as_written": "o-rings 214 buna",
+      "quantity": null,
+      "unit": "PK",
+      "ridgeline_part_number": "RL165909",
+      "match_method": "description",
+      "confidence": 0.93,
+      "needs_review": true,
+      "flags": [
+        "needs_human_review",
+        "pre_review_failed"
+      ],
+      "note": "Quantity is missing or not a positive number. No quantity given; confirm how many packs of 25 the customer wants."
+    }
+  ],
+  "non_item_rows": []
+}

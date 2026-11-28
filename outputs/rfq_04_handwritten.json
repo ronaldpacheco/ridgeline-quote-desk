@@ -1,0 +1,72 @@
+{
+  "rfq_id": "rfq_04_handwritten",
+  "customer_id": "C1004",
+  "customer_name": "Kowalski Machine Works",
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "6205 2RS brgs x 30",
+      "quantity": 30.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL104165",
+      "match_method": "description",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 2,
+      "as_written": "A48 belts x 8",
+      "quantity": 8.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL134671",
+      "match_method": "description",
+      "confidence": 0.96,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 3,
+      "as_written": "#40 chain 10ft x 2 bx",
+      "quantity": 2.0,
+      "unit": "BX",
+      "ridgeline_part_number": "RL159429",
+      "match_method": "description",
+      "confidence": 0.96,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 4,
+      "as_written": "3/8 push-in elbows x 50",
+      "quantity": 50.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL177128",
+      "match_method": "description",
+      "confidence": 0.85,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 5,
+      "as_written": "grease - the usual",
+      "quantity": null,
+      "unit": null,
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": null,
+      "needs_review": true,
+      "flags": [
+        "needs_human_review"
+      ],
+      "note": "Quantity is missing or not a positive number. Refers to 'the usual' grease without saying which product, size or quantity 'The usual' depends on past orders we can't see; confirm grease type (lithium complex or food-grade H1), pack size and quantity. Candidates: RL195561, RL188259, RL184696."
+    }
+  ],
+  "non_item_rows": [
+    "thx! need by Thurs"
+  ]
+}

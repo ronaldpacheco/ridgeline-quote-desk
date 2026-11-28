@@ -3,3 +3,6 @@
 __pycache__/
 ridgeline-quote-desk.zip
 check_report.json
+.vsi/
+review/
+.pytest_cache/

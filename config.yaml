@@ -1,0 +1,74 @@
+# Ridgeline Quote Desk - global configuration.
+# Every model and every adapter is selected here: swapping a model version or a
+# provider is a config change, not a code change.
+
+models:
+  # LLM roles (resolved by the active llm.provider)
+  extract: claude-opus-5-5        # raw text -> normalized RFQ schema
+  vision: claude-opus-5-5         # image RFQs -> transcribed text (trigger stage)
+  rag_select: claude-opus-5-5     # pick the right part from reranked candidates
+  pre_review: claude-opus-5-5     # pass/fail check of matched parts vs raw RFQ
+  build_quote: claude-opus-5-5    # write the quote into the fixed template
+  # Local, open-source retrieval models (fastembed / ONNX, no token cost)
+  embedding: BAAI/bge-small-en-v1.5
+  reranker: Xenova/ms-marco-MiniLM-L-6-v2
+
+llm:
+  provider: claude_cli            # claude_cli (POC, plan OAuth) | anthropic_api (prod)
+  providers:
+    claude_cli:
+      binary: claude
+      timeout_s: 600
+      max_retries: 1
+      effort: medium              # passed as --effort; null to use CLI default
+    anthropic_api:
+      max_tokens: 16000
+      effort: medium
+
+trigger:
+  adapter: local_dir              # local_dir (POC) | webhook / sftp (future)
+  local_dir:
+    path: data/rfqs
+
+data:
+  adapter: csv                    # csv (POC) | postgres / erp (future)
+  csv:
+    products: data/products.csv
+    cross_reference: data/cross_reference.csv
+    customers: data/customers.csv
+
+vector_index:
+  adapter: lancedb
+  lancedb:
+    uri: .vsi/lancedb
+    table: products
+  embedder: fastembed
+  reranker: fastembed_cross_encoder
+
+search:
+  dense_top_k: 20
+  lexical_top_k: 20
+  rrf_k: 60                       # reciprocal-rank-fusion constant
+  rerank_top_k: 8                 # candidates handed to the LLM
+  customer_match_min_score: 85    # rapidfuzz score to accept a customer name match
+
+review:
+  adapter: filesystem
+  filesystem:
+    path: review
+  max_flags: 2                    # after this many validation flags a file is manual-only
+  confidence_threshold: 0.7       # below this a matched line is marked needs_review
+
+pricing:
+  # POC assumption: list price for every tier until the pricing policy is provided.
+  tier_multipliers:
+    standard: 1.0
+    contract: 1.0
+  quote_valid_days: 30
+
+pipeline:
+  max_workers: 3                  # RFQs processed concurrently by `rfq run`
+
+output:
+  path: outputs
+  quotes_path: outputs/quotes

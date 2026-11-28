@@ -1,0 +1,39 @@
+[project]
+name = "ridgeline-quote-desk"
+version = "0.1.0"
+description = "POC: adapter-based RFQ processor (intake -> extract -> validate -> match -> pre-review -> quote)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "pdfplumber>=0.11",
+    "openpyxl>=3.1",
+    "rapidfuzz>=3.9",
+    "numpy>=1.26",
+    "lancedb>=0.13",
+    "fastembed>=0.4",
+    "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+# Production LLM provider (Anthropic API). Not needed for the claude-CLI POC path.
+api = ["anthropic>=0.70"]
+
+[project.scripts]
+rfq = "ridgeline_quote_desk.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ridgeline_quote_desk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
